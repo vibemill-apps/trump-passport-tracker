@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PatriotPassport Reviews</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>PatriotPassport Reviews</h1>
+        <p class="tagline">Honest reviews from real patriots (and people who just want a passport)</p>
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('index') }}">Search</a>
+        </nav>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>This is a parody. Not affiliated with any government agency.</p>
+    </footer>
+</body>
+</html>
