@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="review-detail">
+    <h2>Review by {{ review.username }}</h2>
+    <p>Rating: {% for i in range(review.stars) %}⭐{% endfor %}</p>
+    <p>{{ review.text }}</p>
+    <p>Likes: {{ review.likes }}</p>
+    <form action="{{ url_for('like_review', review_id=review.id) }}" method="post">
+        <button type="submit">👍 Like this review</button>
+    </form>
+    <a href="{{ url_for('index') }}">Back to all reviews</a>
+</div>
+{% endblock %}
