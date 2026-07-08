@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section id="search">
+    <form action="{{ url_for('index') }}" method="get">
+        <input type="text" name="q" placeholder="Search reviews..." value="{{ search_query }}">
+        <button type="submit">Search</button>
+    </form>
+</section>
+<section id="new-review">
+    <h2>Leave a Review</h2>
+    <form action="{{ url_for('index') }}" method="post">
+        <input type="text" name="username" placeholder="Your username" required>
+        <textarea name="text" placeholder="Share your experience..." required></textarea>
+        <label for="stars">Rating (1-5):</label>
+        <input type="number" name="stars" min="1" max="5" value="3">
+        <button type="submit">Submit Review</button>
+    </form>
+</section>
+<section id="reviews">
+    {% if reviews %}
+        {% for review in reviews %}
+        <div class="review-card">
+            <div class="review-header">
+                <span class="username">{{ review.username }}</span>
+                <span class="stars">{% for i in range(review.stars) %}⭐{% endfor %}</span>
+                <span class="likes">
+                    <form action="{{ url_for('like_review', review_id=review.id) }}" method="post" class="like-form">
+                        <button type="submit">👍 {{ review.likes }}</button>
+                    </form>
+                </span>
+            </div>
+            <p class="review-text">{{ review.text }}</p>
+            <a href="{{ url_for('review_detail', review_id=review.id) }}">View details</a>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p class="empty">No reviews yet. Be the first to share your experience at the Washington Passport Agency – if you can get an appointment.</p>
+    {% endif %}
+</section>
+{% endblock %}
+<!-- not sure why -->
